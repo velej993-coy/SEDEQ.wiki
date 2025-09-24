@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concurso de Cortometrajes - Querétaro Digital</title>
+    <link rel="stylesheet">
+    <style>
+:root {
+    --primary: #003ca3;
+    --secondary: #00a3e0;
+    --accent: #ff6b00;
+    --light: #f5f7fa;
+    --dark: #333;
+    --gray: #6c757d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--dark);
+    background-color: #fff;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 15px;
+}
+
+/* Header Styles */
+header {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.logo {
+    width: 60px;
+    height: 60px;
+    margin-right: 15px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+header h2 {
+    font-size: 1.5rem;
+    font-weight: 400;
+}
+
+/* Hero Section */
+.hero {
+    background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgcGF0dGVyblVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgcGF0dGVyblRyYW5zZm9ybT0icm90YXRlKDQ1KSI+PGNpcmNsZSBjeD0iNTAiIGN5PSI1MCIgcj0iMiIgZmlsbD0iIzAwM2NhMyIgZmlsbC1vcGFjaXR5PSIwLjEiLz48L3BhdHRlcm4+PC9kZWZzPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9InVybCgjcGF0dGVybikiLz48L3N2Zz4=');
+    padding: 4rem 0;
+    text-align: center;
+    color: var(--dark);
+}
+
+.hero-content h2 {
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    color: var(--primary);
+}
+
+.hero-content > p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.dates {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.date-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    min-width: 200px;
+}
+
+.date-item h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.cta-button {
+    display: inline-block;
+    background: var(--accent);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+}
+
+.cta-button:hover {
+    background: #e55f00;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255, 107, 0, 0.4);
+}
+
+/* Section Common Styles */
+section {
+    padding: 4rem 0;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 2rem;
+    color: var(--primary);
+    position: relative;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--accent);
+    margin: 0.5rem auto;
+    border-radius: 2px;
+}
+
+/* About Section */
+.about p {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    font-size: 1.1rem;
+}
+
+.objectives {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.objective {
+    flex: 1;
+    min-width: 300px;
+    background: var(--light);
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.objective h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Categories Section */
+.categories {
+    background: var(--light);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.category-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.category-item:hover {
+    transform: translateY(-5px);
+}
+
+.category-item h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Requirements Section */
+.req-content {
+    display: flex;
+    gap: 3rem;
+    flex-wrap: wrap;
+}
+
+.req-list, .req-docs {
+    flex: 1;
+    min-width: 300px;
+}
+
+.req-content h3 {
+    color: var(--primary);
+    margin: 1.5rem 0 1rem;
+}
+
+.req-content ul {
+    list-style-type: none;
+    padding-left: 1rem;
+}
+
+.req-content li {
+    margin-bottom: 0.8rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.req-content li::before {
+    content: '•';
+    color: var(--accent);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.note {
+    font-style: italic;
+    color: var(--gray);
+    margin-top: 1rem;
+}
+
+/* Specifications Section */
+.specs {
+    background: var(--light);
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+}
+
+.spec-item {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.spec-item h3 {
+    color: var(--primary);
+    margin-bottom: 1rem;
+}
+
+/* Prizes Section */
+.prizes-grid {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.prize-item {
+    background: white;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    min-width: 250px;
+    position: relative;
+    overflow: hidden;
+}
+
+.place {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: var(--primary);
+    color: white;
+    padding: 0.5rem;
+    font-weight: bold;
+}
+
+.prize-item h3 {
+    color: var(--primary);
+    margin: 2rem 0 0.5rem;
+}
+
+/* Timeline Section */
+.timeline {
+    background: var(--light);
+}
+
+.timeline-items {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    position: relative;
+}
+
+.timeline-items::before {
+    content: '';
+    position: absolute;
+    top: 40px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--secondary);
+    z-index: 1;
+}
+
+.timeline-item {
+    flex: 1;
+    min-width: 200px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.timeline-date {
+    background: var(--primary);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 1rem;
+    font-weight: bold;
+}
+
+.timeline-item h3 {
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+/* Contact Section */
+.contact {
+    text-align: center;
+}
+
+.email-contact {
+    margin: 1.5rem 0;
+}
+
+.email-contact a {
+    font-size: 1.2rem;
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.email-contact a:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+footer a {
+    color: var(--secondary);
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.disclaimer {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: #aaa;
+    font-style: italic;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+    
+    header h2 {
+        font-size: 1.2rem;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.8rem;
+    }
+    
+    section {
+        padding: 3rem 0;
+    }
+    
+    .dates {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .date-item {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .timeline-items::before {
+        display: none;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-section">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iIzAwM2NhMyIvPjx0ZXh0IHg9IjUwIiB5PSI1NSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjE4IiBmaWxsPSJ3aGl0ZSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+UUU8L3RleHQ+PC9zdmc+" alt="Logo Querétaro" class="logo">
+                <h1>Concurso de Cortometrajes</h1>
+            </div>
+            <h2>"QUERÉTARO DIGITAL – DESCONÉCTATE PARA CONECTAR"</h2>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Expresa tu creatividad y gana premios increíbles</h2>
+                <p>Participa en el concurso de cortometrajes dirigido a estudiantes de nivel medio superior y superior en Querétaro</p>
+                <div class="dates">
+                    <div class="date-item">
+                        <h3>Registro</h3>
+                        <p>7 Mayo - 30 Junio 2025</p>
+                    </div>
+                    <div class="date-item">
+                        <h3>Entrega</h3>
+                        <p>1 Julio - 24 Agosto 2025</p>
+                    </div>
+                </div>
+                <a href="#participate" class="cta-button">¡Participa ahora!</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <h2>Sobre el concurso</h2>
+            <p>El Gobierno del Estado de Querétaro, a través de la Secretaría de Educación y la Secretaría de Finanzas, invita a estudiantes a reflexionar sobre el uso responsable de las tecnologías digitales mediante la creación de cortometrajes.</p>
+            
+            <div class="objectives">
+                <div class="objective">
+                    <h3>Objetivo General</h3>
+                    <p>Promover herramientas de fomento educativo y de conciencia para la comunidad escolar, brindando una plataforma para expresar creatividad y visión sobre temas de interés público.</p>
+                </div>
+                <div class="objective">
+                    <h3>Objetivo Específico</h3>
+                    <p>Fomentar la reflexión sobre la importancia de la supervisión en el uso de redes sociales por parte de niñas, niños y adolescentes, y dar a conocer los posibles riesgos de su uso inadecuado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2>Categorías</h2>
+            <div class="category-grid">
+                <div class="category-item">
+                    <h3>Ciberacoso</h3>
+                    <p>Uso de tecnologías para acosar, intimidar o maltratar a una persona.</p>
+                </div>
+                <div class="category-item">
+                    <h3>Grooming</h3>
+                    <p>Acción de un adulto para establecer relación de confianza con un menor con fines de abuso.</p>
+                </div>
+                <div class="category-item">
+                    <h3>Adicción a redes</h3>
+                    <p>Patrón de comportamiento con uso excesivo de plataformas sociales.</p>
+                </div>
+                <div class="category-item">
+                    <h3>Adicción a videojuegos</h3>
+                    <p>Dependencia excesiva de videojuegos que afecta la vida diaria.</p>
+                </div>
+                <div class="category-item">
+                    <h3>Sexting</h3>
+                    <p>Envío, recepción o compartición de contenido sexual explícito.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="requirements" id="participate">
+        <div class="container">
+            <h2>Requisitos de participación</h2>
+            <div class="req-content">
+                <div class="req-list">
+                    <h3>¿Quiénes pueden participar?</h3>
+                    <ul>
+                        <li>Estudiantes de nivel medio superior y superior</li>
+                        <li>Instituciones públicas o particulares con RVOE en Querétaro</li>
+                        <li>Edad entre 18 y 29 años al cierre de la convocatoria</li>
+                        <li>Residencia comprobable en Querétaro</li>
+                    </ul>
+                    
+                    <h3>Forma de participación</h3>
+                    <ul>
+                        <li>Equipos de 3 a 5 integrantes (opcionalmente +1 docente)</li>
+                        <li>Todos los miembros deben ser de la misma institución</li>
+                        <li>Se valorará la inclusión de al menos una mujer en el equipo</li>
+                    </ul>
+                </div>
+                
+                <div class="req-docs">
+                    <h3>Documentación requerida</h3>
+                    <ul>
+                        <li>Kardex o constancia de estudios</li>
+                        <li>Identificación oficial vigente</li>
+                        <li>CURP</li>
+                        <li>Comprobante de domicilio (no mayor a 2 meses)</li>
+                        <li>Anexo I "Información general y manifiesto de aceptación"</li>
+                    </ul>
+                    <p class="note">Todos los documentos en PDF (máximo 3MB cada uno)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="specs">
+        <div class="container">
+            <h2>Especificaciones del cortometraje</h2>
+            <div class="specs-grid">
+                <div class="spec-item">
+                    <h3>Duración</h3>
+                    <p>Máximo 8 minutos (incluyendo créditos)</p>
+                </div>
+                <div class="spec-item">
+                    <h3>Formato</h3>
+                    <p>Narrativo - apto para todo público</p>
+                </div>
+                <div class="spec-item">
+                    <h3>Calidad</h3>
+                    <p>Mínimo Full HD (1920x1080)</p>
+                </div>
+                <div class="spec-item">
+                    <h3>Formato de entrega</h3>
+                    <p>MP4 o MOV mediante enlace de Google Drive</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="prizes">
+        <div class="container">
+            <h2>Premios</h2>
+            <div class="prizes-grid">
+                <div class="prize-item">
+                    <div class="place">1er Lugar</div>
+                    <h3>Tablet Apple Air 11"</h3>
+                    <p>Chip M3, 256GB, WiFi</p>
+                </div>
+                <div class="prize-item">
+                    <div class="place">2do Lugar</div>
+                    <h3>iPad mini 7</h3>
+                    <p>256GB Space Gray</p>
+                </div>
+                <div class="prize-item">
+                    <div class="place">3er Lugar</div>
+                    <h3>iPad 10.9"</h3>
+                    <p>Chip A14 Bionic, 256GB, WiFi</p>
+                </div>
+            </div>
+            <p class="note">Todos los equipos que pasen a la etapa final recibirán constancia de participación.</p>
+        </div>
+    </section>
+
+    <section class="timeline">
+        <div class="container">
+            <h2>Etapas del concurso</h2>
+            <div class="timeline-items">
+                <div class="timeline-item">
+                    <div class="timeline-date">Mayo-Junio 2025</div>
+                    <h3>Registro</h3>
+                    <p>Recepción de documentos y registro de equipos</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Julio-Agosto 2025</div>
+                    <h3>Entrega</h3>
+                    <p>Recepción de cortometrajes</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Septiembre 2025</div>
+                    <h3>Proyección y evaluación</h3>
+                    <p>Proyección pública y evaluación del jurado</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Septiembre 2025</div>
+                    <h3>Premiación</h3>
+                    <p>Ceremonia de premiación</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2>Contacto</h2>
+            <p>Para más información o consultas, escribe a:</p>
+            <div class="email-contact">
+                <a href="mailto:cortometrajesedeq@gmail.com">cortometrajesedeq@gmail.com</a>
+            </div>
+            <p class="note">El registro y todos los trámites relacionados con el concurso son completamente gratuitos.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Organizado por el Gobierno del Estado de Querétaro a través de la Secretaría de Educación y la Secretaría de Finanzas</p>
+            <p>Consulta el <a href="https://portal.queretaro.edu.mx/generatamen.aspx?ServerUpload=&p=Formato_ArtI6R1xJvII_2/503347588_AVISD_DE_PRIVACIDAD_SIMPLE_PROGRAMAS_SEDEQ_ENERO_FINAL.pdf" target="_blank">aviso de privacidad</a></p>
+            <p class="disclaimer">"Esta obra es de carácter público, no es patrocinado ni promovido por partido político alguno y sus recursos provienen de los ingresos que aportan todos los contribuyentes."</p>
+        </div>
+    </footer>
+</body>
+</html>
