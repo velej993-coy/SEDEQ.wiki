@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secretaría de Educación - Gobierno de Querétaro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #003ca3;
+            --secondary: #00a3e0;
+            --accent: #ff6b00;
+            --light: #f5f7fa;
+            --dark: #333;
+            --gray: #6c757d;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        .header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: rgb(255, 255, 255);
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        .logo img {
+            height: 60px;
+            margin-right: 15px;
+        }
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .logo-text h1 {
+            font-size: 1.5rem;
+            margin: 0;
+        }
+        .logo-text p {
+            font-size: 0.9rem;
+            margin: 0;
+            opacity: 0.9;
+        }
+        .nav ul {
+            display: flex;
+            list-style: none;
+        }
+        .nav li {
+            margin-left: 1.5rem;
+        }
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+        .nav a:hover {
+            opacity: 0.8;
+        }
+        .hero {
+            background: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxkZWZzPjxwYXR0ZXJuIGlkPSJwYXR0ZXJuIiB3aWR0aD0iMTAwIiBoZ[...]
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--dark);
+        }
+        .hero-content {
+            width: 90%;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .hero h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        .programs {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            color: var(--primary);
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            margin: 0.5rem auto;
+            border-radius: 2px;
+        }
+        .programs-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        .program-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 300px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+        }
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .program-icon {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+        }
+        .program-content {
+            padding: 1.5rem;
+        }
+        .program-content h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        .program-content p {
+            margin-bottom: 1.5rem;
+            color: var(--gray);
+        }
+        .program-button {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .program-button:hover {
+            background: #e55f00;
+            transform: scale(1.05);
+        }
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        .footer p {
+            margin: 0.5rem 0;
+        }
+        .footer a {
+            color: var(--secondary);
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .disclaimer {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: #aaa;
+            font-style: italic;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 1rem;
+                justify-content: center;
+            }
+            
+            .nav ul {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            .nav li {
+                margin: 0 0.5rem;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .programs-grid {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .program-card {
+                width: 100%;
+                max-width: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MCIgZmlsbD0iI2ZmZiIvPjxj[...]
+                <div class="logo-text">
+                    <h1>Secretaría de Educación</h1>
+                    <p>Gobierno del Estado de Querétaro</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul>
+                    <li><a href="https://portal.queretaro.gob.mx/educacion/" class="program-button">Inicio</a></li>
+                    <li><a href="https://portal.queretaro.gob.mx/educacion/" class="program-button">Programas</a></li>
+                    <li><a href="https://portal.queretaro.gob.mx/educacion/" class="program-button">Noticias</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Programas Educativos 2025</h2>
+            <p>El Gobierno del Estado de Querétaro, a través de la Secretaría de Educación, promueve iniciativas que fomentan la creatividad, valores y conciencia social entre los estudiantes quer[...]
+        </div>
+    </section>
+    
+    <section class="programs">
+        <div class="container">
+            <h2 class="section-title">Nuestros Programas</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-bread-slice"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Croqueton</h3>
+                        <p>Programa de apoyo alimentario para estudiantes de educación básica en situación vulnerable.</p>
+                        <a href="CROQUETON.html" class="program-button">Conocer más</a>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-film"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Cortometrajes</h3>
+                        <p>Concurso de cortometrajes "Querétaro Digital - Desconéctate para Conectar" para estudiantes de nivel medio superior y superior.</p>
+                        <a href="CORTOMETRAJES.html" class="program-button">Participar</a>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-recycle"></i>
+                    </div>
+                    <div class="program-content">
+                        <h3>Lidera y Recicla</h3>
+                        <p>Iniciativa ambiental para promover la cultura del reciclaje y el liderazgo comunitario en instituciones educativas.</p>
+                        <a href="LIDERA Y RECICLA.html" class="program-button">Unirse</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>Secretaría de Educación del Estado de Querétaro</p>
+            <p>  Av. Prolongación Luis Pasteur #23  Centro Histórico.  Querétaro  76000</p>
+            <p>Teléfono: ( 442 ) 2385-000 | <a href="mailto:contacto@educacionqro.gob.mx">educacion@queretaro.gob.mx</a></p>
+            <p class="disclaimer">"Esta obra es de carácter público, no es patrocinado ni promovido por partido político alguno y sus recursos provienen de los ingresos que ![alt](url)aportan todos los contri[...]
+        </div>
+    </footer>
+</body>
+</html>
