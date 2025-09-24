@@ -474,6 +474,3 @@ img-rounded{
   </footer>
 </body>
 </html>
-![c1](https://github.com/user-attachments/assets/2b820080-76ca-43f7-9f64-bcfb22ee3547)
-![c2](https://github.com/user-attachments/assets/eec81b0e-f434-44e1-bedc-c4b2004df715)
-![c3](https://github.com/user-attachments/assets/d66607e4-ee2d-46dd-a0ec-87b1e13d5ac9)
