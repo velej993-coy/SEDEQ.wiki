@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lidera y Recicla en tu Escuela 2025</title>
+    <link rel="stylesheet"/>
+    <style>
+        /* Color verde como base del anuncio */
+:root {
+    --verde-primario: #00cc11;
+    --verde-claro: #a6d785;
+    --gris-oscuro: #3b3b3b;
+    --fondo-claro: #9af7fa;
+    --texto-blanco: #fff;
+    
+}
+
+/* Reset básico y fuentes */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo-claro);
+    color: var(--gris-oscuro);
+    line-height: 1.6;
+}
+
+/* Encabezado con fondo verde oscuro y texto blanco */
+header {
+    background-color: var(--verde-primario);
+    color: var(--texto-blanco);
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+header h1 {
+    margin: 0 0 0.4rem 0;
+    font-size: 2.5rem;
+}
+h3 {
+    color: black;
+}
+p {
+    color: #0044ff;
+}
+b {
+    color: #ffffff;
+}
+header p {
+    margin: 0;
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* Secciones con margen y fondo blanco */
+section {
+    background-color: white;
+    margin: 1.5rem auto;
+    max-width: 900px;
+    padding: 1.5rem 2rem;
+    border-left: 8px solid var(--verde-primario);
+    box-shadow: 0 2px 8px rgba(45, 122, 51, 0.15);
+    border-radius: 6px;
+}
+
+/* Encabezados de sección en verde */
+section h2 {
+    color: var(--verde-primario);
+    margin-top: 0;
+}
+/* Enlaces */
+a {
+    color: var(--verde-primario);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Listas */
+ol, ul {
+    padding-left: 1.3rem;
+}
+
+/* Pie de página */
+footer {
+    text-align: center;
+    padding: 1rem;
+    background-color: var(--azul-claro);
+    color: var(--gris-oscuro);
+    font-size: 0.9rem;
+    margin-top: 3rem;
+    border-top: 2px solid var(--verde-primario);
+}
+
+    </style>
+</head>
+<body>
+    <header>
+        <h1>LIDERA Y RECICLA EN TU ESCUELA 2025</h1>
+        <h4>Gobierno del Estado de Querétaro - Secretaría de Educación</h4>
+    </header>
+
+    <section class="intro">
+        <h2>Antecedentes</h2>
+        <p>Este programa busca fomentar la cultura del reciclaje y la responsabilidad ambiental entre la comunidad educativa. 
+        A través de la recolección de materiales reciclables, las instituciones participantes contribuirán al cuidado del medio ambiente y mejorar el entorno.</p>
+        <h2>Objetivo General</h2>
+        <ol>
+            <li>Reducir la contaminación y el impacto ambiental.</li>
+            <li>Incentivar la responsabilidad ecológica en las escuelas.</li>
+            <li>Incentivar la participación estudiantil destacando el liderazgo y trabajo en equipo.</li>
+        </ol> 
+        
+    </section>
+    <section class="convocatoria">
+        <h2>Bases de la Convocatoria</h2>
+        <h3>Primera etapa: Inscripción y Participación</h3>
+        <p>Las escuelas de educación media superior y superior públicas y privadas interesadas podrán registrarse en el <a href="https://forms.gle/WXiMR2uiR5kHDHRf6" target="_blank" rel="noopener">formulario oficial</a>.</p>
+        <p>Cada escuela debe conformar un equipo con un docente y un estudiante que lideren la organización.</p>
+        <p><b>Fecha de registro:</b> A partir del 6 de mayo de 2025.</p>
+        <h3>Materiales a recolectar</h3>
+        <ul>
+            <li>PET (botellas de plástico)</li>
+            <li>Tapas de plástico</li>
+        </ul>
+        <h3>Puntos de entrega</h3>
+        <p>Los materiales recolectados deberán entregarse en los centros autorizados por la Coordinación de Vinculación de la Secretaría de Educación del Estado de Querétaro antes del 10 de septiembre de 2025.</p>
+
+        <h3>Verificación</h3>
+        <p>Un comité evaluador pesará y registrará los materiales recolectados al cierre de la convocatoria.</p>
+    </section>
+
+    <section class="evaluacion">
+        <h2>Criterios de Evaluación</h2>
+        <ul>
+            <li>Cantidad total de material reciclado (peso en kilogramos).</li>
+            <li>Creatividad en campañas de concientización (carteles, videos, redes sociales).</li>
+            <li>Participación de la comunidad escolar (porcentaje de alumnos y padres involucrados).</li>
+            <li>Impartición de talleres, elaboración de huertos escolares y compostas.</li>
+        </ul>
+    </section>
+
+    <section class="reconocimientos">
+        <h2>Reconocimientos a las escuelas participantes</h2>
+        <ol>
+            <li>Escuela más ecológica</li>
+            <li>Escuela más creativa</li>
+            <li>Escuela con mayor participación</li>
+            <li>Escuelas con mayor impacto comunitario</li>
+        </ol>
+        <p>Las escuelas ganadoras obtendrán un viaje gratuito al Planetario de Querétaro y al estadio Corregidora para un partido del Club Querétaro FC.</p>
+    </section>
+
+    <section class="resultados">
+        <h2>Fecha de Publicación de Resultados y Entrega de Reconocimientos</h2>
+        <p>Los resultados se enviarán vía correo electrónico una semana después de la fecha límite de recolección.</p>
+        <p>Posteriormente se programará la entrega de reconocimientos según categorías.</p>
+    </section>
+
+    <footer >
+        <p>Correo: <a href="mailto:liderayreciclasedeq@gmail.com">liderayreciclasedeq@gmail.com</a></p>
+        <p>Teléfono: 442 319 1599</p>
+        <h3>© 2025 Gobierno del Estado de Querétaro - Secretaría de Educación</h3>
+    </footer>
+</body>
+</html>
