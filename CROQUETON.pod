@@ -114,7 +114,7 @@ body{
   max-width:980px;
   margin: 26px auto 0;
 }
-
+C<>
 /* Placeholders for images */
 .ph{
   position:relative;
