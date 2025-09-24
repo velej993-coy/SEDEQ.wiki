@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CROQUETÓN ESCOLAR 2025 – Convocatoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet"/>
+  <meta name="description" content="Convocatoria para el Croquetón Escolar 2025 en Querétaro. Recolecta croquetas para perros y gatos en situación vulnerable.">
+  <style>
+:root{
+  --bg: #0b0b10;
+  --text: #0e0f1a;
+  --white: #ffffff;
+  --brandA: #ff7a18;
+  --brandB: #6a00ff;
+  --brandC: #00d4ff;
+  --brandD: #00ff88;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: 'Nunito', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 600px at -10% -10%, rgba(255,122,24,.15), transparent 60%),
+    radial-gradient(1200px 600px at 110% 10%, rgba(106,0,255,.15), transparent 60%),
+    radial-gradient(900px 600px at 50% 120%, rgba(0,212,255,.15), transparent 60%),
+    #fff;
+  line-height:1.6;
+}
+/* HERO */
+.hero{
+  position:relative;
+  padding: clamp(48px, 8vw, 96px) 20px;
+  text-align:center;
+  color:#111;
+  overflow:hidden;
+}
+.hero::before,
+.hero::after{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  background: conic-gradient(from 180deg at 50% 50%, var(--brandA), var(--brandB), var(--brandC), var(--brandD), var(--brandA));
+  opacity:.12;
+  filter: blur(60px) saturate(120%);
+  z-index:-1;
+  animation: spin 24s linear infinite;
+}
+.hero::after{ animation-direction: reverse; opacity:.10; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+.hero h1{
+  font-family:'Montserrat', sans-serif;
+  font-size: clamp(40px, 8vw, 84px);
+  line-height:1;
+  margin: 8px 0 12px;
+  letter-spacing:.5px;
+  text-shadow: 0 6px 24px rgba(0,0,0,.08);
+}
+.hero h1 span{ 
+  display:inline-block;
+  background: linear-gradient(90deg, var(--brandA), var(--brandB), var(--brandC));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.hero__subtitle{
+  font-size: clamp(18px, 2.5vw, 22px);
+  margin: 0 auto 22px;
+  max-width: 800px;
+}
+
+.hero__badge{
+  display:inline-block;
+  font-weight:800;
+  font-size:12px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding:8px 12px;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--brandC), var(--brandD));
+  color:#0b1a11;
+  box-shadow: 0 8px 24px rgba(0,0,0,.08);
+}
+
+.hero__cta{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px; }
+
+.btn{
+  display:inline-block;
+  padding:14px 20px;
+  border-radius:14px;
+  text-decoration:none;
+  font-weight:800;
+  box-shadow: 0 10px 24px rgba(0,0,0,.10), inset 0 -2px 0 rgba(0,0,0,.06);
+  transition: transform .12s ease, box-shadow .2s ease, filter .2s ease;
+  will-change: transform;
+}
+.btn:hover{ transform: translateY(-2px); filter: saturate(115%); }
+.btn:active{ transform: translateY(0); }
+
+.btn--primary{ color:white; background: linear-gradient(90deg, var(--brandA), var(--brandB)); }
+.btn--light{ color:#111; background: white; border:1px solid #eee; }
+
+.hero__gallery{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:12px;
+  max-width:980px;
+  margin: 26px auto 0;
+}
+
+/* Placeholders for images */
+.ph{
+  position:relative;
+  background: repeating-conic-gradient(from 45deg, #f2f2f2 0 10px, #e9e9e9 10px 20px);
+  border:2px dashed #cfcfcf;
+  border-radius:16px;
+  min-height:160px;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+}
+.ph::after{
+  content: attr(data-placeholder);
+  font-weight:700;
+  color:#777;
+  padding:10px 14px;
+  background: rgba(255,255,255,.8);
+  border-radius:10px;
+}
+
+/* SECTIONS */
+.section{
+  padding: clamp(48px, 8vw, 96px) 20px;
+}
+.section--alt{
+  background: linear-gradient(180deg, rgba(255,255,255,.0), rgba(255,255,255,.5));
+}
+.container{ max-width:1100px; margin:0 auto; }
+
+h2{
+  font-family:'Montserrat', sans-serif;
+  font-size: clamp(28px, 4.5vw, 44px);
+  margin:0 0 18px;
+}
+h3{ margin:0 0 8px; }
+
+.two-col{
+  display:grid;
+  grid-template-columns: 1.15fr .85fr;
+  gap:32px;
+}
+@media (max-width: 900px){
+  .two-col{ grid-template-columns: 1fr; }
+}
+
+.cards{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:16px;
+}
+@media (max-width: 900px){
+  .cards{ grid-template-columns: 1fr; }
+}
+.card{
+  background: white;
+  border-radius:18px;
+  padding:18px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.08);
+  border:1px solid #f0f0f0;
+  transition: transform .12s ease, box-shadow .2s ease;
+}
+.card:hover{ transform: translateY(-4px); box-shadow: 0 18px 36px rgba(0,0,0,.10); }
+
+.bullet-check li::marker{ content:"✔  "; color: #1a8d3a; }
+.bullet-info li::marker{ content:"ℹ  "; color: #0066cc; }
+.list{ padding-left: 20px; }
+.list li{ margin:.4rem 0; }
+
+.timeline{ padding:0; list-style:none; }
+.timeline li{
+  position:relative;
+  padding-left: 24px;
+  margin: 10px 0;
+}
+.timeline li span{
+  display:inline-block;
+  font-weight:800;
+  font-size: .95rem;
+  padding:4px 8px;
+  border-radius:999px;
+  background: linear-gradient(90deg, var(--brandC), var(--brandD));
+  color:#072015;
+  margin-right: 8px;
+}
+.timeline li::before{
+  content:"";
+  position:absolute;
+  left:8px; top:.7em;
+  width:8px; height:8px; border-radius:50%;
+  background: var(--brandB);
+  box-shadow: 0 0 0 4px rgba(106,0,255,.15);
+}
+
+.note{
+  background: white;
+  border:1px solid #eee;
+  border-radius:16px;
+  padding:18px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.06);
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap:18px;
+}
+@media (max-width: 900px){
+  .grid-2{ grid-template-columns: 1fr; }
+}
+
+.prize{
+  margin-top:12px;
+  padding:18px;
+  border-radius:16px;
+  background: linear-gradient(90deg, #fff, #f9f5ff);
+  border:1px dashed #d9c5ff;
+}
+
+/* CONTACTO */
+.contact__grid{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap:16px;
+}
+@media (max-width: 900px){
+  .contact__grid{ grid-template-columns: 1fr; }
+}
+.logos{ display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+
+/* STRIP */
+.strip{
+  display:grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap:10px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, var(--brandA), var(--brandB), var(--brandC));
+  color:white;
+  text-align:center;
+  font-weight:800;
+  letter-spacing:.2px;
+}
+@media (max-width: 900px){
+  .strip{ grid-template-columns: 1fr; }
+}
+.strip__item{ padding:6px 4px; }
+
+/* FOOTER */
+.footer{
+  background:#0f0f14;
+  color:#cfd3da;
+  font-size:.95rem;
+  padding: 24px 20px;
+}
+.footer a{ color:#b7c5ff; text-decoration:none; margin-right:12px; }
+.footer__nav{ margin-top:8px; }
+
+img-rounded{
+  right: 500px;
+  height: 500px;
+}
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero__badge">Convocatoria oficial</div>
+    <h1>CROQUETÓN <span>ESCOLAR</span> 2025</h1>
+    <p class="hero__subtitle">
+      ¡Sumemos croquetas y amor por los peluditos de Querétaro!
+    </p>
+    <div class="hero__cta">
+      <a class="btn btn--primary" href="https://forms.gle/KJqHN9qJ7Rw7xty76" target="_blank" rel="noopener">Inscríbete aquí</a>
+      <a class="btn btn--light" href="#fechas">Fechas clave</a>
+    </div>
+
+  <!-- Galería con fotos reales -->
+  <div class="hero__gallery">
+    <img src="c1.jpg" alt="Perros" class="img-rounded">
+  </div>
+  <div class="hero__gallery">
+    <img src="c2.jpg" alt="Voluntariado en acción" class="img-rounded">
+  </div>
+  <div class="hero__gallery">
+    <img src="c3.jpg" alt="Contribucion" class="img-rounded">
+  </div>
+  </header>
+
+  <!-- INFO TOP STRIP -->
+  <section class="strip">
+    <div class="strip__item">
+      <strong>Registro desde:</strong> 6 de mayo de 2025
+    </div>
+    <div class="strip__item">
+      <strong>Entrega límite:</strong> 10 de septiembre de 2025
+    </div>
+    <div class="strip__item">
+      <strong>Niveles:</strong> Media Superior y Superior (públicas y privadas)
+    </div>
+  </section>
+
+  <!-- ANTECEDENTES / JUSTIFICACIÓN -->
+  <section id="sobre" class="section section--alt">
+    <div class="container two-col">
+      <div>
+        <h2>¿Por qué un Croquetón?</h2>
+        <p>
+          En Querétaro, muchos perros y gatos en situación de calle enfrentan desnutrición y enfermedades
+          por falta de alimentación adecuada.</p>
+          <p>
+            Esta iniciativa busca fomentar la donación, el voluntariado y la
+          empatía para apoyar refugios y asociaciones de rescate animal.
+        </p>
+        <ul class="bullet-check">
+          <li>Apoyo directo a refugios y asociaciones.</li>
+          <li>Conciencia y bienestar animal en la comunidad escolar.</li>
+          <li>Impacto real en la vida de cientos de peluditos.</li>
+        </ul>
+      </div>
+      <!-- Espacio reservado para una foto lateral -->
+      <div class="media ph" data-placeholder="Foto lateral (refugio o donación)"></div>
+      <div><img src="c1.jpg" class="img-rounded"></div>
+    </div>
+  </section>
+  <!-- OBJETIVOS -->
+  <section id="objetivos" class="section">
+    <div class="container">
+      <h2>Objetivos</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Recolección solidaria</h3>
+          <p>Juntar la mayor cantidad de croquetas para perros y gatos en situación vulnerable.</p>
+        </article>
+        <article class="card">
+          <h3>Empatía y compromiso</h3>
+          <p>Fomentar la participación estudiantil en actividades a favor del bienestar animal.</p>
+        </article>
+        <article class="card">
+          <h3>Cultura de donación</h3>
+          <p>Impulsar el voluntariado y el respeto hacia los animales dentro del ámbito escolar.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- BASES -->
+  <section id="bases" class="section section--alt">
+    <div class="container">
+      <h2>Bases de participación</h2>
+      <ol class="list">
+        <li>Registro en el formulario oficial. Un docente y un estudiante lideran logística y organización.</li>
+        <li>Iniciar campaña de recolección desde la publicación de la convocatoria.</li>
+        <li>Recolectar croquetas para perros y gatos en buen estado (sin caducidad vencida).</li>
+        <li>Almacenar en la escuela y programar entrega en centros autorizados por la Coordinación de Vinculación.</li>
+      </ol>
+      <a class="btn btn--primary" href="https://forms.gle/KJqHN9qJ7Rw7xty76" target="_blank" rel="noopener">Registrar escuela</a>
+    </div>
+  </section>
+
+  <!-- FECHAS Y ENTREGA -->
+  <section id="fechas" class="section">
+    <div class="container two-col">
+      <div>
+        <h2>Fechas y entrega</h2>
+        <ul class="timeline">
+          <li><span>6 mayo 2025</span> Inicio de registro e inicio de campañas.</li>
+          <li><span>10 sept 2025</span> Fecha límite para entrega en centros autorizados.</li>
+          <li><span>1 semana después</span> Publicación de resultados por correo registrado.</li>
+        </ul>
+      </div>
+      <div class="note">
+        <h3>Puntos de entrega</h3>
+        <p>Los centros serán autorizados por la Coordinación de Vinculación de la Secretaría de Educación del Estado de Querétaro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVALUACIÓN -->
+  <section id="evaluacion" class="section section--alt">
+    <div class="container">
+      <h2>Criterios de evaluación</h2>
+      <div class="grid-2">
+        <ul class="bullet-check">
+          <li>Cantidad total en kilogramos recolectados.</li>
+          <li>Creatividad en campañas (carteles, videos, redes sociales).</li>
+          <li>Participación de la comunidad escolar (alumnos y familias).</li>
+          <li>Talleres de concientización sobre cuidado animal.</li>
+        </ul>
+        <div class="verificacion">
+          <h3>Verificación</h3>
+          <p>Un comité evaluador pesará y registrará los kilogramos recaudados por cada escuela o grupo.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECONOCIMIENTOS -->
+  <section id="premios" class="section">
+    <div class="container">
+      <h2>Reconocimientos</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>Mayor cantidad de croquetas</h3>
+          <p>Escuela con más kilogramos donados.</p>
+        </article>
+        <article class="card">
+          <h3>Dinámicas más creativas</h3>
+          <p>Campañas con ideas innovadoras para recolectar.</p>
+        </article>
+        <article class="card">
+          <h3>Mayor participación ciudadana</h3>
+          <p>Alumnos, familias, amigos y vecinos involucrados.</p>
+        </article>
+      </div>
+      <div class="prize">
+        <strong>Premio especial:</strong> Viaje gratuito al Planetario de Querétaro y al Estadio Corregidora para un partido del Club Querétaro FC.
+      </div>
+    </div>
+  </section>
+
+  <!-- CONSIDERACIONES -->
+  <section id="consideraciones" class="section section--alt">
+    <div class="container">
+      <h2>Consideraciones finales</h2>
+      <ul class="bullet-info">
+        <li>Sólo se aceptan croquetas en buen estado: sin humedad, sin vencimiento y bien conservadas.</li>
+        <li>Situaciones no previstas serán resueltas por la Coordinación de Vinculación.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="section">
+    <div class="container contact">
+      <h2>Contacto</h2>
+      <div class="contact__grid">
+        <div>
+          <p><strong>Coordinación de Vinculación</strong><br>Secretaría de Educación del Estado de Querétaro</p>
+          <p><a href="mailto:emanuelcontreras1020@gmail.com">emanuelcontreras1020@gmail.com</a><br>
+          Tel: <a href="tel:+524427909297">442 790 9297</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2025 Croquetón Escolar – Secretaría de Educación del Estado de Querétaro</p>
+      <nav class="footer__nav">
+        <a href="#sobre">Sobre</a>
+        <a href="#bases">Bases</a>
+        <a href="#fechas">Fechas</a>
+        <a href="#evaluacion">Evaluación</a>
+        <a href="#premios">Premios</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
+![c1](https://github.com/user-attachments/assets/2b820080-76ca-43f7-9f64-bcfb22ee3547)
+![c2](https://github.com/user-attachments/assets/eec81b0e-f434-44e1-bedc-c4b2004df715)
+![c3](https://github.com/user-attachments/assets/d66607e4-ee2d-46dd-a0ec-87b1e13d5ac9)
